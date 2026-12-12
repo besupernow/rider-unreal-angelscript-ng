@@ -4,7 +4,6 @@ import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.module.ModuleManager
 import com.intellij.openapi.project.Project
-import com.intellij.openapi.project.ProjectTopics
 import com.intellij.openapi.roots.ModuleRootEvent
 import com.intellij.openapi.roots.ModuleRootListener
 import com.intellij.openapi.roots.ModuleRootManager
@@ -54,7 +53,7 @@ class AngelScriptContentRootProvider : ProjectActivity {
 
         setupVfsListener(project)
         project.messageBus.connect().subscribe(
-            ProjectTopics.PROJECT_ROOTS,
+            ModuleRootListener.TOPIC,
             object : ModuleRootListener {
                 override fun rootsChanged(event: ModuleRootEvent) {
                     scheduleScriptFolderDetection(project)
